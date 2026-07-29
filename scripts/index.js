@@ -1,3 +1,6 @@
+import { updateCartBadge } from "./cart.js";
+updateCartBadge() ;
+
 const API_URL = "http://localhost:8080/products";
 
 async function loadProducts() {
@@ -11,23 +14,25 @@ async function loadProducts() {
 
     products.forEach(product => {
          productsGrid.innerHTML += `
-             <div class="product-card">
+             <a href="../pages/product.html?id=${product.id}" class="product-link">
+                <div class="product-card">
 
-                 <div class="product-image-container">
-                     <img src="${product.imageURL}" class="product-image">
-                 </div>
+                    <div class="product-image-container">
+                        <img src="${product.imageURL}" class="product-image">
+                    </div>
 
-                 <div class="product-info">
-                     <p class="product-name">${product.name}</p>
-                     <p class="product-price">${product.price} $</p>
-           
-                 </div>
+                    <div class="product-info">
+                        <p class="product-name">${product.name}</p>
+                        <p class="product-price">${product.price} $</p>
+            
+                    </div>
 
-             </div>
+                </div>
+             </a>
          ` ;
 
     });
-    console.log(products) ;
+    
     
 }
 

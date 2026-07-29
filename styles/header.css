@@ -1,0 +1,51 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px ;
+}
+.logo{
+    height: 50px;
+}
+.cart-icon{
+    height: 32px;
+   
+}
+.cart-icon-container {
+    height: 50px;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ;
+    border-radius: 8px;
+    position: relative ;
+}
+.cart-badge{
+    position: absolute ;
+    top: 6px;
+    right: 4px;
+    background-color: rgb(179, 71, 102);
+    color: white;
+    height: 18px;
+    width: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+.cart-icon-container:hover {
+    background-color:rgba(56, 43, 45, 0.15) ;
+    
+}
+.divider{
+    border: none;
+    height: 1px;
+    background-color:rgba(56, 43, 45,0.07) ;
+}

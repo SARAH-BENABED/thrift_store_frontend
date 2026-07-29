@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+       <title>Product</title>
+
+       <link rel="stylesheet" href="../styles/product.css">
+       <link rel="stylesheet" href="../styles/header.css">
+
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <img src="../images/logo.jpg" class="logo">
+
+            <a href="checkout.html">
+                <div class="cart-icon-container">
+                    
+                    <img src="../icons/cart_icon_black_outline.svg" class="cart-icon">
+                   
+                    <div class="cart-badge">
+                        
+                    </div>
+
+                </div>
+            </a>
+
+        </header>
+
+        <hr class="divider">
+
+        <div class="product-page">
+
+            <div class="product-left">           
+                <img id="productImage">
+            </div>
+
+            <div class="product-right">
+                <p id="productName" class="product-name"></p>
+                <p id="productSize" class="product-size"></p>
+                <div id="productPrice" class="product-price"></div>
+                <button class="add-to-cart-btn">
+                    ADD TO CART
+                    <img src="../icons/cart_icon_black_outline.svg" class="btn-cart-icon">
+
+                </button>
+                
+            </div>
+
+        </div>
+
+
+      
+
+        <script type="module" src="../scripts/product.js"></script>
+
+    </body>
+    
+</html>
