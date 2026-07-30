@@ -8,7 +8,6 @@
 
        <link rel="stylesheet" href="../styles/checkout.css">
        <link rel="stylesheet" href="../styles/header.css">
-       <link rel="stylesheet" href="../styles/order.css">
 
 
     </head>
@@ -72,20 +71,21 @@
                 </div>
 
                 <div class="input-container">
-                    <input id="userName" placeholder="Your name" required>
+                    <input class="input-field" id="userName" placeholder="Your name" required>
                 </div>
 
                 <div class="input-container">
-                    <input type="tel" id="userPhone" placeholder="Phone number" required pattern="[0-9]{8,15}">
+                    <input class="input-field" type="tel" id="userPhone" placeholder="Phone number" required pattern="[0-9]{8,15}">
                 </div>
 
                 <div class="input-container">
-                    <input type="email" id="userEmail" placeholder="Your email" required >
+                    <input class="input-field" type="email" id="userEmail" placeholder="Your email" required >
                 </div>
 
                 <div class="buttons-container">
-                    <button type="submit">Confirm</button>
-                    <button id="closeModel">Cancel</button>
+                    <button type="button" id="closeModel" class="cancel-btn">CANCEL</button>
+                    <button type="submit" class="confirm-btn">CONFIRM</button>
+                    
                 </div>
 
             </form>

@@ -1,7 +1,6 @@
 const model = document.getElementById("checkoutModel") ;
 const form = document.getElementById("checkoutForm")
 const closeModel = document.getElementById("closeModel") ;
-const confirmBtn = document.getElementById("confirmOrder") ;
 
 checkoutBtn.addEventListener("click", () => {
     model.classList.remove("hidden") ;
@@ -15,7 +14,7 @@ form.addEventListener("submit", (e) => {
 
     e.preventDefault() ;
 
-    model.innerHTML = `
+    form.innerHTML = `
      <p class="order-placed-text">Order placed !</p>
      <button id="closeBtn" class="close-btn">Close</button>
     `
