@@ -1,7 +1,7 @@
-import { getCart, saveCart, updateCartBadge } from "./cart.js";
+import { getCart, saveCart, updateCartBadge, isEmpty } from "./cart.js";
 
-
-
+const emptyCartElement = document.getElementById("emptyCart")
+const checkoutContainer = document.querySelector(".checkout-container")
 const cartItemsContainer = document.getElementById("cartItems") ;
 const totalPriceElement = document.getElementById("totalPrice") ;
 const API_URL = "http://localhost:8080/products";
@@ -10,6 +10,16 @@ async function loadCart() {
 
     const cart = getCart() ;
 
+   if(isEmpty(cart)) {
+       checkoutContainer.classList.add("hidden") ;
+       emptyCartElement.classList.remove("hidden") ;
+       return ;
+   }
+   else{
+       checkoutContainer.classList.remove("hidden") ;
+       emptyCartElement.classList.add("hidden") ;
+   }
+    
     const response = await fetch(API_URL) ;
     const products = await response.json() ;
 

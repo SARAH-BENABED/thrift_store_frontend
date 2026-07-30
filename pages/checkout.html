@@ -8,6 +8,7 @@
 
        <link rel="stylesheet" href="../styles/checkout.css">
        <link rel="stylesheet" href="../styles/header.css">
+       <link rel="stylesheet" href="../styles/order.css">
 
 
     </head>
@@ -42,7 +43,7 @@
            <div class="cart-summary">
                <div class="details"></div>
                <div id="totalPrice" class="total-price"></div>
-               <button class="checkout-btn">
+               <button id="checkoutBtn" class="checkout-btn">
 
                    CHECKOUT
                    <img src="../icons/bag-check.svg" class="btn-bag-icon">
@@ -53,8 +54,46 @@
 
         </div>
 
-        <script type="module" src="../scripts/checkout.js"></script>
 
+        <div id="emptyCart" class="empty-cart hidden">
+            <img class="empty-cart-image" src="../images/empty-cart.jpg">
+            <p class="empty-cart-text">Your cart is empty.</p>
+
+        </div>
+
+
+        <div id="checkoutModel" class="model hidden">
+
+            <form id="checkoutForm" class="model-content">
+
+                <div class="model-header">
+                    <span class="left-part">Last step for ordering with </span>
+                    <span class="right-part">Thrift shop !</span>
+                </div>
+
+                <div class="input-container">
+                    <input id="userName" placeholder="Your name" required>
+                </div>
+
+                <div class="input-container">
+                    <input type="tel" id="userPhone" placeholder="Phone number" required pattern="[0-9]{8,15}">
+                </div>
+
+                <div class="input-container">
+                    <input type="email" id="userEmail" placeholder="Your email" required >
+                </div>
+
+                <div class="buttons-container">
+                    <button type="submit">Confirm</button>
+                    <button id="closeModel">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <script type="module" src="../scripts/checkout.js"></script>
+        <script type="module" src="../scripts/order.js"></script>
     </body>
     
 </html>

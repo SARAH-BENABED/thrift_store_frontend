@@ -126,3 +126,22 @@
     cursor: pointer;
 }
 
+.empty-cart-image{
+    height: 350px;
+    width: 350px;
+}
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+.empty-cart-text {
+    font-size: 20px;
+    color:  rgb(56, 43, 45) ;
+    font-weight: 550;
+}
+.hidden {
+    display: none ;
+}

@@ -38,3 +38,6 @@ async function loadProduct() {
     document.getElementById("productPrice").innerHTML = product.price + " $" ;
 }
 loadProduct() ;
+window.addEventListener("pageshow", ()=>{
+    updateCartBadge() ;
+}) ;

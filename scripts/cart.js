@@ -22,3 +22,10 @@ export function addToCart(productId) {
     }
     saveCart(cart) ;
 }
+
+export function isEmpty(cart) {
+    if(cart.length === 0) {
+        return true ;
+    }
+    else return false ;
+}
