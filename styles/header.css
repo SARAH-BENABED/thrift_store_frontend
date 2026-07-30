@@ -21,9 +21,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: background-color 0.3s ;
+    transition: transform 0.5s,background-color 0.3s ;
     border-radius: 8px;
     position: relative ;
+    
 }
 .cart-badge{
     position: absolute ;
@@ -43,6 +44,9 @@ body {
 .cart-icon-container:hover {
     background-color:rgba(56, 43, 45, 0.15) ;
     
+}
+.cart-icon-container:active {
+    transform: scale(0.90);
 }
 .divider{
     border: none;

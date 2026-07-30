@@ -1,0 +1,106 @@
+import { getCart, saveCart, updateCartBadge } from "./cart.js";
+
+
+
+const cartItemsContainer = document.getElementById("cartItems") ;
+const totalPriceElement = document.getElementById("totalPrice") ;
+const API_URL = "http://localhost:8080/products";
+
+async function loadCart() {
+
+    const cart = getCart() ;
+
+    const response = await fetch(API_URL) ;
+    const products = await response.json() ;
+
+    cartItemsContainer.innerHTML = "" ;
+    totalPriceElement.innerHTML = "" ;
+    
+    let total = 0 ;
+
+    cart.forEach(item => {
+        const product = products.find(p => p.id == item.id) ;
+        const itemTotal = product.price * item.quantity ;
+        total += itemTotal ;
+
+        cartItemsContainer.innerHTML += `
+            <div class="cart-item">
+
+                <div class="cart-item-image-container">
+                    <img  src="${product.imageURL}" class="cart-item-image">
+                </div>
+
+                <div class="item-info">
+
+                    <p class="cart-item-name">${product.name}</p>
+                    <p class="cart-item-price">${product.price} $</p>
+                    <div class="quantity-controller">
+                        <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                        <span class="item-quantity">${item.quantity}</span>
+                        <button class="quantity-btn plus" data-id="${item.id}">+</button>
+
+                        <button class="delete-btn" data-id="${item.id}">
+                            <img src="../icons/trash.svg" class="trash-icon">
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+            
+            
+        `
+        
+    });
+    totalPriceElement.innerHTML += `
+        <div class="total-word">Total</div>
+        <div class="total-price">${total} $</div>
+    `
+    attachEvents();
+}
+
+function attachEvents() {
+    const cart = getCart() ;
+    document.querySelectorAll(".plus").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.dataset.id ;
+            const item = cart.find(item => item.id == id) ;
+            if(item.quantity<5) {
+                item.quantity++ ;
+            }   
+            saveCart(cart) ;
+            loadCart() ;
+            updateCartBadge() ;
+
+        }) ;
+    }) ;
+    document.querySelectorAll(".minus").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.dataset.id ;
+            const item = cart.find(item => item.id == id) ;
+            if(item.quantity>1) {
+                item.quantity--
+            }
+            saveCart(cart) ;
+            loadCart() ;
+            updateCartBadge() ;
+
+        }) ;
+    }) ;
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.dataset.id ;
+            let newCart = cart.filter(item => item.id != id) ;
+            saveCart(newCart) ;
+            loadCart() ;
+            updateCartBadge() ;
+
+        }) ;
+    }) ;
+}
+
+loadCart() ;
+
+window.addEventListener("pageshow", ()=>{
+    updateCartBadge() ;
+}) ;

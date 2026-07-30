@@ -1,23 +1,32 @@
-import { updateCartBadge } from "./cart.js";
+import { updateCartBadge, saveCart, addToCart, getCart } from "./cart.js";
 
 const addToCartBtn = document.querySelector(".add-to-cart-btn") ;
 
 updateCartBadge() ;
 
 const API_URL = "http://localhost:8080/products";
+const params = new URLSearchParams(window.location.search) ;
+const productId = params.get("id") ;
 
 addToCartBtn.addEventListener("click", ()=>{
-    let cartCount = parseInt(localStorage.getItem("cartCount")) ;
-    cartCount++
-    localStorage.setItem("cartCount", cartCount) ;
-    updateCartBadge() ;
+     let cart = getCart();
 
+    const exists = cart.find(item => item.id == productId);
+
+    if (!exists) {
+        cart.push({
+            id: productId,
+            quantity: 1
+        });
+
+        saveCart(cart);
+        updateCartBadge() ;
+
+    }
 }) ;
 
 async function loadProduct() {
 
-    const params = new URLSearchParams(window.location.search) ;
-    const productId = params.get("id") ;
 
     const response = await fetch(API_URL) ;
     const products = await response.json() ;

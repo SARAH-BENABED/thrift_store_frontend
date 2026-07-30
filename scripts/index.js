@@ -1,5 +1,7 @@
 import { updateCartBadge } from "./cart.js";
-updateCartBadge() ;
+window.addEventListener("pageshow", ()=>{
+    updateCartBadge() ;
+}) ;
 
 const API_URL = "http://localhost:8080/products";
 
@@ -35,5 +37,7 @@ async function loadProducts() {
     
     
 }
+
+
 
 loadProducts() ;
