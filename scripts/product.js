@@ -7,6 +7,7 @@ updateCartBadge() ;
 const API_URL = "http://localhost:8080/products";
 const params = new URLSearchParams(window.location.search) ;
 const productId = params.get("id") ;
+const productImageURL = params.get("imageURL") ;
 
 addToCartBtn.addEventListener("click", ()=>{
      let cart = getCart();
@@ -16,7 +17,8 @@ addToCartBtn.addEventListener("click", ()=>{
     if (!exists) {
         cart.push({
             id: productId,
-            quantity: 1
+            quantity: 1,
+            imageURL: productImageURL
         });
 
         saveCart(cart);
