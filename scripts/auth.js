@@ -9,12 +9,20 @@ let mode = "Login" ;
 
 personIcon.addEventListener("click", () => {
     overlay.classList.remove("hidden") ;
+    setTimeout(() => {
+        overlay.classList.add("show") ;
+    }, 10)
     renderContent() ;
-})
+}) ;
 
 closePanel.addEventListener("click", () => {
-    overlay.classList.add("hidden") ;
-})
+    overlay.classList.remove("show") ;
+
+    setTimeout(() => {
+        overlay.classList.add("hidden") ;
+    }, 500) ;
+    
+}) ;
 
 
 
