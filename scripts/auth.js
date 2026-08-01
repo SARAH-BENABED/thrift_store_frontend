@@ -1,0 +1,53 @@
+const personIcon = document.getElementById("personIconContainer") ;
+const overlay = document.getElementById("overlay")
+const closePanel = document.getElementById("closePanel") ;
+const link = document.getElementById("goRegisterLogin") ;
+const panelTitle = document.getElementById("panelTitle") ;
+const form = document.getElementById("authForm") ;
+
+let mode = "Login" ;
+
+personIcon.addEventListener("click", () => {
+    overlay.classList.remove("hidden") ;
+    renderContent() ;
+})
+
+closePanel.addEventListener("click", () => {
+    overlay.classList.add("hidden") ;
+})
+
+
+
+function renderContent() {
+
+    if(mode === "Login") {
+        panelTitle.innerText = "Login" ;
+        form.innerHTML =  `
+            <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
+            <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+            <button type="submit">Login</button>
+        `
+        link.innerText = "Don't have an account ? Register" ;
+
+        link.onclick = () => {
+            mode = "Register"
+            renderContent()
+        }
+    }
+    else if(mode === "Register") {
+        panelTitle.innerText = "Register" ;
+        form.innerHTML =  `
+            <input id="authName" placeholder="Name" class="auth-name" required>
+            <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
+            <input type="tel" id="authPhone" placeholder="Phone number" class="auth-phone" required>
+            <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+            <button type="submit">Register</button>
+        `
+        link.innerText = "Already have an account ? Login" ;
+
+        link.onclick = () => {
+            mode = "Login"
+            renderContent()
+        }
+    } 
+}

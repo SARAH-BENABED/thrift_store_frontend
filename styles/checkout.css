@@ -148,7 +148,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.35);
+    background-color: rgba(0, 0, 0, 0.45);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -225,6 +225,7 @@
 .confirm-btn:active, .cancel-btn:active , .close-btn:active{
     transform: scale(0.92);
 }
+
 
 .hidden {
     display: none ;

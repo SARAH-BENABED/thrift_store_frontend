@@ -8,14 +8,20 @@ body {
     align-items: center;
     padding: 10px 30px ;
 }
+.left-header-side{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
 .logo{
     height: 50px;
 }
-.cart-icon{
+.cart-icon, .person-icon{
     height: 32px;
    
 }
-.cart-icon-container {
+.cart-icon-container, .person-icon-container {
     height: 50px;
     width: 50px;
     display: flex;
@@ -24,6 +30,8 @@ body {
     transition: transform 0.5s,background-color 0.3s ;
     border-radius: 8px;
     position: relative ;
+    cursor: pointer;
+    
     
 }
 .cart-badge{
@@ -41,15 +49,111 @@ body {
     border-radius: 8px;
     font-weight: 500;
 }
-.cart-icon-container:hover {
+.cart-icon-container:hover, .person-icon-container:hover {
     background-color:rgba(56, 43, 45, 0.15) ;
     
 }
-.cart-icon-container:active {
+.cart-icon-container:active, .person-icon-container:active {
     transform: scale(0.90);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content:right;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+.auth-panel{
+    background-color: white;
+    width: 25.5%;
+    height: 100%;
+    padding: 0;
+}
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 35px;
 }
 .divider{
     border: none;
     height: 1px;
     background-color:rgba(56, 43, 45,0.07) ;
+    width: 100%; 
+}
+.content-panel{
+    padding: 20px 35px;
+
+}
+.auth-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+}
+.auth-form input { 
+    border : 1px solid rgb(179, 71, 168) ;
+    width: 100%;
+    height: 35px;
+    padding-left: 10px;
+    
+}
+.auth-form input:focus{
+    outline: 2px solid rgba(179, 71, 168, 0.5) ;
+    outline-offset: 2.8px;
+}
+.auth-form button {
+    color: white;
+    background-color: rgba(179, 71, 168, 0.75);
+    border-radius: 16px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    width: 100%;
+    height: 35px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.25s, transform 0.2s;
+}
+.auth-form button:hover{
+    background-color: rgb(179, 71, 168);
+}
+.auth-form button:active{
+    transform: scale(0.95);
+}
+.close-panel{
+    border: none;
+    height: 35px;
+    width: 35px;
+    border-radius: 8px;
+    background-color: rgba(56, 43, 45, 0.1);
+    transition: transform 0.25s, background-color 0.25s ;
+    cursor: pointer;
+}
+.close-panel:hover{
+    background-color:  rgba(56, 43, 45, 0.2); 
+}
+.close-panel:active{
+    transform: scale(0.92);
+}
+.go-register-login{
+    color: rgba(56, 43, 45, 0.5);
+}
+.go-register-login:hover{
+    color: rgb(255, 143, 102);
+}
+.panel-title{
+    color: rgba(56, 43, 45, 0.85);
+    font-weight:bolder;
+    font-size: 17px;
+}
+.hidden {
+    display: none;
 }

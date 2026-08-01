@@ -17,25 +17,61 @@
         <header class="navbar">
             <img src="../images/logo.jpg" class="logo">
 
-            <a href="checkout.html">
-                <div class="cart-icon-container">
-                    
-                    <img src="../icons/cart_icon_black_outline.svg" class="cart-icon">
-                   
-                    <div class="cart-badge">
+            <div class="left-header-side">
+            
+                <div class="person-icon-container" id="personIconContainer">
                         
-                    </div>
+                    <img src="../icons/person.svg" class="person-icon">
 
                 </div>
-            </a>
+
+                <a href="checkout.html">
+                    <div class="cart-icon-container">
+                        
+                        <img src="../icons/cart_icon_black_outline.svg" class="cart-icon">
+                    
+                        <div class="cart-badge">
+                            
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+            
 
         </header>
 
         <hr class="divider">
 
+        <div id="overlay" class="overlay hidden">
+
+            <div id="authPanel" class="auth-panel">
+
+                <div class="panel-header">
+                    <span id="panelTitle" class="panel-title"></span>
+                    <button id="closePanel" class="close-panel">X</button>
+                </div>
+
+                <hr class="divider">
+
+                <div id="panelContent" class="content-panel">
+
+                    <form id="authForm" class="auth-form">
+                        
+                    </form>
+
+                    <a href="#" id="goRegisterLogin" class="go-register-login"></a>
+                </div>
+
+            </div>
+
+        </div>
+
         <div class="products-grid" id="productsGrid"></div>
 
         <script type="module" src="../scripts/index.js"></script>
+        <script type="module" src="../scripts/auth.js"></script>
 
     </body>
     
