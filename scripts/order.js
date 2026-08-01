@@ -34,7 +34,7 @@ form.addEventListener("submit", async(e) => {
         
     });
 
-    const response = await fetch("http://localhost:8080/orders",{
+    const response = await fetch("http://localhost:8080/orders/send",{
         method: "POST",
         headers : {
             "Content-Type": "application/json"

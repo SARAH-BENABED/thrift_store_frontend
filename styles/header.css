@@ -86,7 +86,7 @@ body {
 .divider{
     border: none;
     height: 1px;
-    background-color:rgba(56, 43, 45,0.07) ;
+    background-color:rgba(56, 43, 45,0.09) ;
     width: 100%; 
 }
 .content-panel{

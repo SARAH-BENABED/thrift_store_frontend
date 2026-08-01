@@ -3,7 +3,7 @@ window.addEventListener("pageshow", ()=>{
     updateCartBadge() ;
 }) ;
 
-const API_URL = "http://localhost:8080/products";
+const API_URL = "http://localhost:8080/products/get";
 
 async function loadProducts() {
 

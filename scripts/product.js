@@ -4,13 +4,13 @@ const addToCartBtn = document.querySelector(".add-to-cart-btn") ;
 
 updateCartBadge() ;
 
-const API_URL = "http://localhost:8080/products";
+const API_URL = "http://localhost:8080/products/get";
 const params = new URLSearchParams(window.location.search) ;
 const productId = params.get("id") ;
 const productImageURL = params.get("imageURL") ;
 
 addToCartBtn.addEventListener("click", ()=>{
-     let cart = getCart();
+    let cart = getCart();
 
     const exists = cart.find(item => item.id == productId);
 
