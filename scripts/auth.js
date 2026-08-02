@@ -1,9 +1,7 @@
 const personIcon = document.getElementById("personIconContainer") ;
 const overlay = document.getElementById("overlay")
 const closePanel = document.getElementById("closePanel") ;
-const link = document.getElementById("goRegisterLogin") ;
 const panelTitle = document.getElementById("panelTitle") ;
-const form = document.getElementById("authForm") ;
 const panelContent = document.getElementById("panelContent") ;
 
 let mode = "Login" ;
@@ -34,12 +32,17 @@ function renderContent() {
 
     if(mode === "Login") {
         panelTitle.innerText = "Login" ;
-        form.innerHTML =  `
-            <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
-            <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
-            <button type="submit">Login</button>
+        panelContent.innerHTML =  `
+            <form id="authForm" class="auth-form">
+                <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
+                <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+                <button type="submit">Login</button>
+            </form>
+            <a href="#" id="goRegisterLogin" class="go-register-login"></a>
         `
+        const link = document.getElementById("goRegisterLogin") ;
         link.innerText = "Don't have an account ? Register" ;
+        const form = document.getElementById("authForm") ;
 
         form.addEventListener("submit", async(event) => {
 
@@ -72,22 +75,27 @@ function renderContent() {
         }) ;
 
         link.onclick = () => {
-            mode = "Register"
+            mode = "Register" ;
             renderContent() ;
         }
 
     }
     else if(mode === "Register") {
         panelTitle.innerText = "Register" ;
-        form.innerHTML =  `
-            <input id="authName" placeholder="Name" class="auth-name" required>
-            <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
-            <input type="tel" id="authPhone" placeholder="Phone number" class="auth-phone" required>
-            <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
-            <button type="submit" id="registerBtn">Register</button>
+        panelContent.innerHTML =  `
+            <form id="authForm" class="auth-form">
+                <input id="authName" placeholder="Name" class="auth-name" required>
+                <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
+                <input type="tel" id="authPhone" placeholder="Phone number" class="auth-phone" required>
+                <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+                <button type="submit" id="registerBtn">Register</button>
+            </form>
+            <a href="#" id="goRegisterLogin" class="go-register-login"></a>
         `
+        const link = document.getElementById("goRegisterLogin") ;
         link.innerText = "Already have an account ? Login" ;
-        
+        const form = document.getElementById("authForm") ;
+
         form.addEventListener("submit", async(event) => {
 
             event.preventDefault() ;
