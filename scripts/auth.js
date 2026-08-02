@@ -51,7 +51,7 @@ function renderContent() {
             const email = document.getElementById("authEmail").value ;
             const password = document.getElementById("authPassword").value ;
 
-            const user = {
+            let user = {
                 name : null,
                 email : email,
                 password : password,
@@ -67,9 +67,9 @@ function renderContent() {
            }) ;
            const data = await response.json() ;
            localStorage.setItem("token", data.token) ;
-           user.name = data.name ;
-           user.phoneNum = data.phone ;
-           localStorage.setItem("user",JSON.stringify(user)) ;
+           localStorage.setItem("user",JSON.stringify(data.user)) ;
+           console.log(data.token) ;
+           console.log(data.user) ;
            mode = "user" ;
            renderContent() ;
         }) ;
