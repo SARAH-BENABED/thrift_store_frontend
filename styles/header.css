@@ -216,6 +216,7 @@ body {
     align-items: center;
     gap: 10px;
     transition: background-color 0.25s, transform 0.2s;
+    cursor: pointer;
 }
 .log-out-btn:hover{
     background-color: rgb(255, 102, 128);
