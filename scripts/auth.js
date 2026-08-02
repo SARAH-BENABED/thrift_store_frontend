@@ -4,8 +4,12 @@ const closePanel = document.getElementById("closePanel") ;
 const link = document.getElementById("goRegisterLogin") ;
 const panelTitle = document.getElementById("panelTitle") ;
 const form = document.getElementById("authForm") ;
+const panelContent = document.getElementById("panelContent") ;
 
 let mode = "Login" ;
+if(localStorage.getItem("token") !== null ) {
+    mode = "user" ;
+}
 
 personIcon.addEventListener("click", () => {
     overlay.classList.remove("hidden") ;
@@ -37,9 +41,39 @@ function renderContent() {
         `
         link.innerText = "Don't have an account ? Register" ;
 
+        form.addEventListener("submit", async(event) => {
+
+            event.preventDefault() ;
+
+            const email = document.getElementById("authEmail").value ;
+            const password = document.getElementById("authPassword").value ;
+
+            const user = {
+                name : null,
+                email : email,
+                password : password,
+                phoneNum : null
+            } ;
+
+            const response = await fetch("http://localhost:8080/auth/login",{
+                method : "POST",
+                headers : {
+                    "Content-Type": "application/json"
+                },
+                body : JSON.stringify(user) 
+           }) ;
+           const data = await response.json() ;
+           localStorage.setItem("token", data.token) ;
+           user.name = data.name ;
+           user.phoneNum = data.phone ;
+           localStorage.setItem("user",JSON.stringify(user)) ;
+           mode = "user" ;
+           renderContent() ;
+        }) ;
+
         link.onclick = () => {
             mode = "Register"
-            renderContent()
+            renderContent() ;
         }
 
     }
@@ -78,14 +112,45 @@ function renderContent() {
                 body : JSON.stringify(user) 
            }) ;
 
-           window.location.href = "../pages/index.html#" ;
+           mode = "Login" ;
+           renderContent() ;
+
         }) ;
             
         
 
         link.onclick = () => {
             mode = "Login"
-            renderContent()
+            renderContent() ;
         }
     } 
+    else if(mode === "user") {
+        panelTitle.innerText = "My Account" ;
+        const user = JSON.parse(localStorage.getItem("user")) ;
+
+        panelContent.innerHTML = `
+
+            <div class="account">
+          
+                <div class = "user-circle">
+                    ${user.name.charAt(0).toUpperCase()}
+                </div>
+
+                <p class="user-name"> ${user.name} </p>
+                <button class="my-orders-btn">My Orders</button>
+                <button class="log-out-btn" id="logoutBtn">
+                    <img src="../icons/box-arrow-right.svg" class="logout-icon">
+                    Log out
+                </button>
+            </div>
+
+        ` ;
+        const logoutBtn = document.getElementById("logoutBtn") ;
+        logoutBtn.onclick = () => {
+            localStorage.removeItem("user") ;
+            localStorage.removeItem("token") ;
+            mode = "Login" ;
+            renderContent() ;
+        }
+    }
 }

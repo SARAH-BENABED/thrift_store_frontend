@@ -151,13 +151,78 @@ body {
 .go-register-login:hover{
     color: rgb(255, 143, 102);
 }
-.panel-title{
+.panel-title, .user-name{
     color: rgba(56, 43, 45, 0.85);
     font-weight:bolder;
     font-size: 17px;
 }
 .overlay.show .auth-panel {
     transform: translateX(0);
+}
+.account{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.user-circle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF6680, #B34766);
+    color: white;
+    width: 90px;
+    height: 90px;
+    border-radius: 64px;
+    font-size: 32px;
+    font-family:  'Bungee', cursive;
+    box-shadow: 0px 4px 16px  rgba(0, 0, 0, 0.25) ;
+    transition: transform 0.25s;
+    cursor: pointer;
+     
+}
+.my-orders-btn {
+    color: white;
+    background-color: rgba(179, 71, 102, 0.85);
+    border-radius: 16px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    width: 100%;
+    height: 35px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.25s, transform 0.2s;
+}
+.my-orders-btn:active, .log-out-btn:active{
+    transform: scale(0.96);
+}
+.my-orders-btn:hover{
+    background-color: rgb(179, 71, 102);
+}
+.user-circle:hover{
+    transform: scale(1.06);
+}
+.log-out-btn{
+    width: 100%;
+    height: 35px;
+    font-weight: bold;
+    border-radius: 16px;
+    background-color: rgba(255, 102, 128, 0.85);
+    color: white;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.25s, transform 0.2s;
+}
+.log-out-btn:hover{
+    background-color: rgb(255, 102, 128);
+}
+.logout-icon{
+    filter: brightness(0) invert(1);
+    width: 20px;
 }
 .hidden {
     display: none;
