@@ -62,9 +62,8 @@ form.addEventListener("submit", async(e) => {
         headers : headers,
         body: JSON.stringify(order) 
     }) ;
-    const data = response.text() ;
-    console.log(data) ;
-    if(response.status === 401) {
+    
+    if(!response.ok) {
         localStorage.removeItem("token") ;
         window.location.href = "../pages/index.html" ;
         return ;

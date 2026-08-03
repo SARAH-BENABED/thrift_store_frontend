@@ -36,6 +36,7 @@ function renderContent() {
             <form id="authForm" class="auth-form">
                 <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
                 <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+                <div class="error-text" id="errorText"></div>
                 <button type="submit">Login</button>
             </form>
             <a href="#" id="goRegisterLogin" class="go-register-login"></a>
@@ -65,6 +66,12 @@ function renderContent() {
                 },
                 body : JSON.stringify(user) 
            }) ;
+           if(response.status === 401) {
+                const errorTextElement = document.getElementById("errorText");
+                const errorData = await response.text();
+                errorTextElement.innerText = errorData;
+                return ;
+           }
            const data = await response.json() ;
            localStorage.setItem("token", data.token) ;
            localStorage.setItem("user",JSON.stringify(data.user)) ;
@@ -88,6 +95,9 @@ function renderContent() {
                 <input type="email" id="authEmail" placeholder="Email" class="auth-email" required>
                 <input type="tel" id="authPhone" placeholder="Phone number" class="auth-phone" required>
                 <input type="password" id="authPassword" placeholder="Password" class="auth-password" required>
+                <div class="error-text" id="errorText">
+
+                </div>
                 <button type="submit" id="registerBtn">Register</button>
             </form>
             <a href="#" id="goRegisterLogin" class="go-register-login"></a>
@@ -119,6 +129,13 @@ function renderContent() {
                 },
                 body : JSON.stringify(user) 
            }) ;
+
+           if(response.status === 409) {
+                const errorTextElement = document.getElementById("errorText");
+                const errorData = await response.text();
+                errorTextElement.innerText = errorData;
+                return ;
+           }
 
            mode = "Login" ;
            renderContent() ;
