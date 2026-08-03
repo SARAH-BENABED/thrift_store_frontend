@@ -82,7 +82,6 @@ function renderContent() {
            const data = await response.json() ;
            localStorage.setItem("token", data.token) ;
            localStorage.setItem("user",JSON.stringify(data.user)) ;
-           console.log(data.token) ;
            console.log(data.user) ;
            mode = "user" ;
            renderContent() ;
@@ -176,7 +175,7 @@ function renderContent() {
                 </div>
 
                 <p class="user-name"> ${user.name} </p>
-                <button class="my-orders-btn">My Orders</button>
+                <button class="my-orders-btn" id="myOrdersBtn">My Orders</button>
                 <button class="log-out-btn" id="logoutBtn">
                     <img src="../icons/box-arrow-right.svg" class="logout-icon">
                     Log out
@@ -190,6 +189,12 @@ function renderContent() {
             localStorage.removeItem("token") ;
             mode = "Login" ;
             renderContent() ;
+        }
+        const myOrdersBtn = document.getElementById("myOrdersBtn") ;
+        myOrdersBtn.onclick = () => {
+
+            window.location.href = "../pages/myOrders.html" ;
+         
         }
     }
 }

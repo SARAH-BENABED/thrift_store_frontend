@@ -1,0 +1,23 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px ;
+}
+.logo{
+    height: 50px;
+}
+.divider{
+    border: none;
+    height: 1px;
+    background-color:rgba(56, 43, 45,0.09) ;
+    width: 100%; 
+}
+.left-header-side{
+    color: rgb(56, 43, 45) ;
+    font-size: 20px;
+}
