@@ -231,6 +231,9 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    background-color: rgba(251, 57, 90, 0.1);
+    padding: 16px;
+    border-radius: 16px;
 }
 .error-icon {
     fill: rgb(251, 57, 90);
