@@ -123,6 +123,7 @@ form.addEventListener("submit", async(e) => {
         
         if(!response.ok) {
             localStorage.removeItem("token") ;
+            localStorage.removeItem("user") ;
             const msg = await response.text() ;
             form.innerText = msg ;
             setTimeout(()=>{
