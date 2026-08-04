@@ -175,7 +175,7 @@
     color:  rgb(179, 71, 168) ;
     font-weight: 550;
 }
-.input-field {
+.input-field, .code-input {
     width: 450px;
     height: 45px;
     border-radius: 8px;
@@ -183,7 +183,7 @@
     border : 1px solid rgb(179, 71, 168) ;
 
 }
-.input-field:focus{
+.input-field:focus, .code-input:focus{
     outline: 2px solid rgba(179, 71, 168, 0.5) ;
     outline-offset: 2.8px;
 }
@@ -194,7 +194,7 @@
     gap: 30px;
     
 }
-.confirm-btn{  
+.confirm-btn, .verify-btn{  
     border: none;
     border-radius: 12px;
     height: 55px;
@@ -218,14 +218,23 @@
     transition: transform 0.3s;
     cursor: pointer;
 }
-.confirm-btn:hover{
+.confirm-btn:hover, .verify-btn:hover{
     background-color: rgb(179, 71, 168);
     
 }
-.confirm-btn:active, .cancel-btn:active , .close-btn:active{
+.confirm-btn:active, .cancel-btn:active , .close-btn:active, .verify-btn:active{
     transform: scale(0.92);
 }
-
+.error-msg{
+    color: rgb(251, 57, 90);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.error-icon {
+    fill: rgb(251, 57, 90);
+}
 
 .hidden {
     display: none ;
