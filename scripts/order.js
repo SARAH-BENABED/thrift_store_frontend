@@ -10,6 +10,16 @@ if(token) {
     headers["Authorization"] = `Bearer ${token}` ;
 }
 
+async function sendCode(email) {
+
+    const response = await fetch(`http://localhost:8080/verify/send?email=${encodeURIComponent(email)}`,
+    {
+        method : "Post"
+    }
+    ) ; 
+
+}
+
 checkoutBtn.addEventListener("click", () => {
     model.classList.remove("hidden") ;
     const user = JSON.parse(localStorage.getItem("user")) ;
@@ -44,6 +54,7 @@ form.addEventListener("submit", async(e) => {
         guestEmail: document.getElementById("userEmail").value ,
         guestPhone: document.getElementById("userPhone").value ,
         orderItems: [] ,
+        verificationCode : null
     } ;
 
     cart.forEach(item => {
@@ -57,27 +68,64 @@ form.addEventListener("submit", async(e) => {
         
     });
 
-    const response = await fetch("http://localhost:8080/orders/send",{
-        method: "POST",
-        headers : headers,
-        body: JSON.stringify(order) 
-    }) ;
-    
-    if(!response.ok) {
-        localStorage.removeItem("token") ;
-        window.location.href = "../pages/index.html" ;
+    if(!token) {
+        await sendCode(order.guestEmail) ;
+        form.innerHTML = `
+            <input placeholder="Your code" id="codeInput" required>
+            <button type="button" id="verifyBtn">Verify</button>
+            
+        `
+        const verifyBtn = document.getElementById("verifyBtn") ;
+        verifyBtn.onclick = async () => {
+            const verificationCode = document.getElementById("codeInput").value ;
+            order.verificationCode = verificationCode ;
+            const response = await fetch("http://localhost:8080/orders/send",{
+                method: "POST",
+                headers : headers,
+                body: JSON.stringify(order) 
+            }) ;
+            if(!response.ok) {
+                window.location.href = "../pages/index.html" ;
+                return ;
+            }
+            form.innerHTML = `
+                <p class="order-placed-text">Order placed !</p>
+                <button id="closeBtn" class="close-btn">Close</button>
+            `
+            localStorage.removeItem("cart") ;
+
+            const closeBtn = document.getElementById("closeBtn") ;
+
+            closeBtn.addEventListener("click", () => {
+                window.location.href = "../pages/index.html" ;
+            }) ;
+        }
         return ;
     }
+    else {
+        const response = await fetch("http://localhost:8080/orders/send",{
+            method: "POST",
+            headers : headers,
+            body: JSON.stringify(order) 
+        }) ;
+        
+        if(!response.ok) {
+            localStorage.removeItem("token") ;
+            window.location.href = "../pages/index.html" ;
+            return ;
+        }
+        form.innerHTML = `
+            <p class="order-placed-text">Order placed !</p>
+            <button id="closeBtn" class="close-btn">Close</button>
+        `
+        localStorage.removeItem("cart") ;
 
-    form.innerHTML = `
-     <p class="order-placed-text">Order placed !</p>
-     <button id="closeBtn" class="close-btn">Close</button>
-    `
-    localStorage.removeItem("cart") ;
+        const closeBtn = document.getElementById("closeBtn") ;
 
-    const closeBtn = document.getElementById("closeBtn") ;
+        closeBtn.addEventListener("click", () => {
+            window.location.href = "../pages/index.html" ;
+        }) ;
+    }
 
-    closeBtn.addEventListener("click", () => {
-        window.location.href = "../pages/index.html" ;
-    }) ;
+    
 }) ;
