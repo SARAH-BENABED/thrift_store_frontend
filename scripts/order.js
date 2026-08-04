@@ -85,7 +85,11 @@ form.addEventListener("submit", async(e) => {
                 body: JSON.stringify(order) 
             }) ;
             if(!response.ok) {
-                window.location.href = "../pages/index.html" ;
+                const msg = await response.text() ;
+                form.innerText = msg ;
+                setTimeout(()=>{
+                    window.location.href = "../pages/index.html" ;
+                }, 5000) ;
                 return ;
             }
             form.innerHTML = `
@@ -111,7 +115,11 @@ form.addEventListener("submit", async(e) => {
         
         if(!response.ok) {
             localStorage.removeItem("token") ;
-            window.location.href = "../pages/index.html" ;
+            const msg = await response.text() ;
+            form.innerText = msg ;
+            setTimeout(()=>{
+                window.location.href = "../pages/index.html" ;
+            }, 5000) ;
             return ;
         }
         form.innerHTML = `
