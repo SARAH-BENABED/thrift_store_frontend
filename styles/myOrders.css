@@ -73,8 +73,17 @@ body {
     width: 100%;
 }
 .price{
-    color: red;
+    color: rgb(255, 102, 128) ;
+    margin-left: 20px;
+    font-size: 18px;
 }
-.divider{
-    width: 100%;
+.total, .order-id {
+    color: rgba(56, 43, 45, 0.9);
+    font-size: 18px;
+}
+.order-item-quantity{
+    color: rgba(56, 43, 45, 0.8);
+}
+.order-item-price {
+    color:rgb(179, 71, 102);
 }

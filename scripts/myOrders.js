@@ -40,7 +40,8 @@ function loadOrders() {
                 </div>
 
         ` ;
-
+        const divider = document.createElement("hr") ;
+        divider.classList.add("divider") ;
         const orderItemsGrid = document.createElement("div") ;
         orderItemsGrid.classList.add("order-items-grid") ;
         order.orderItems.forEach(orderItem => {
@@ -61,6 +62,7 @@ function loadOrders() {
         }) ;
 
         orderContainer.appendChild(orderHeader) ;
+        orderContainer.appendChild(divider) ;
         orderContainer.appendChild(orderItemsGrid) ;
 
         ordersContainer.appendChild(orderContainer) ;
