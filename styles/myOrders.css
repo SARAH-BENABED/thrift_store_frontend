@@ -60,7 +60,7 @@ body {
 }
 .order-item-info{
     margin-top: 15px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     margin-left: 10px;
     gap: 10px;
     display: flex;
@@ -70,5 +70,11 @@ body {
 .order-item-img{
     height: 180px;
     object-fit: cover;
+    width: 100%;
+}
+.price{
+    color: red;
+}
+.divider{
     width: 100%;
 }

@@ -34,7 +34,10 @@ function loadOrders() {
         orderHeader.innerHTML = `
 
                 <div class="order-id">Order #${order.id}</div>
-                <div class="order-total-price">Total ${order.totalPrice}</div>
+                <div class="order-total-price">
+                    <span class="total">Total</span>   
+                    <span class="price">${order.totalPrice} $</span>
+                </div>
 
         ` ;
 
@@ -48,8 +51,8 @@ function loadOrders() {
 
                     <div class="order-item-info">
 
-                        <div class="order-item-price">${orderItem.productPrice}</div>
-                        <div class="order-item-quantity">${orderItem.quantity}</div>
+                        <div class="order-item-price"> ${orderItem.productPrice} $</div>
+                        <div class="order-item-quantity">x${orderItem.quantity}</div>
 
                     </div>
 
