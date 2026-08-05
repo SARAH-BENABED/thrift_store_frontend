@@ -1,0 +1,72 @@
+const token = localStorage.getItem("token") ;
+
+if(!token) {
+    window.location.href = "../pages/index.html" ;
+}
+
+const response = await fetch("http://localhost:8080/orders/my-orders",{
+        method : "GET",
+        headers : {    
+            "Authorization" : "Bearer " + token
+        }  
+}) ;
+
+
+if(!response.ok) {
+    localStorage.removeItem("token") ;
+    localStorage.removeItem("user") ;
+    window.location.href = "../pages/index.html" ;
+}
+
+const orders = await response.json() ;
+console.log(orders) ;
+
+
+
+function loadOrders() {
+    const ordersContainer = document.getElementById("ordersContainer") ;
+    orders.forEach(order => {
+        const orderContainer = document.createElement("div") ;
+        orderContainer.classList.add("order-container") ;
+
+        const orderHeader = document.createElement("div") ;
+        orderHeader.classList.add("order-header") ;
+        orderHeader.innerHTML = `
+
+                <div class="order-id">Order #${order.id}</div>
+                <div class="order-total-price">Total ${order.totalPrice}</div>
+
+        ` ;
+
+        const orderItemsGrid = document.createElement("div") ;
+        orderItemsGrid.classList.add("order-items-grid") ;
+        order.orderItems.forEach(orderItem => {
+            orderItemsGrid.innerHTML += `
+                <div class="order-item-card">
+
+                    <img src="${orderItem.productImageURL}" class="order-item-img">
+
+                    <div class="order-item-info">
+
+                        <div class="order-item-price">${orderItem.productPrice}</div>
+                        <div class="order-item-quantity">${orderItem.quantity}</div>
+
+                    </div>
+
+                </div>
+            ` ;
+        }) ;
+
+        orderContainer.appendChild(orderHeader) ;
+        orderContainer.appendChild(orderItemsGrid) ;
+
+        ordersContainer.appendChild(orderContainer) ;
+
+    }) ;
+    
+
+}
+
+loadOrders() ;
+
+
