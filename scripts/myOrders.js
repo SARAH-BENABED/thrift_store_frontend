@@ -19,12 +19,22 @@ if(!response.ok) {
 }
 
 const orders = await response.json() ;
-console.log(orders) ;
 
 
 
 function loadOrders() {
     const ordersContainer = document.getElementById("ordersContainer") ;
+    if(orders.length === 0) {
+        ordersContainer.classList.remove("orders-container") ;
+        ordersContainer.classList.add("empty") ;
+        ordersContainer.innerHTML = `
+            <img src="../images/empty-order-page.png" class="empty-orders-page-img">
+            <p class="empty-text"> You have no orders </p>
+        `
+        return ;
+    }
+    ordersContainer.classList.remove("empty") ;
+    ordersContainer.classList.add("orders-container") ;
     orders.forEach(order => {
         const orderContainer = document.createElement("div") ;
         orderContainer.classList.add("order-container") ;
