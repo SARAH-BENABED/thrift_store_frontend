@@ -1,9 +1,13 @@
 function closeSideBar() {
     document.getElementById("sideBar").classList.remove("open") ;
+}
+function disableOverlay() {
     document.getElementById("overlay").classList.remove("active") ;
 }
 function openSideBar() {
     document.getElementById("sideBar").classList.add("open") ;
+}
+function enableOverlay() {
     document.getElementById("overlay").classList.add("active") ;
 }
 
@@ -25,14 +29,18 @@ async function loadHeader() {
         const menuToggle = document.getElementById("menuToggle") ;
         const closeBtn = document.getElementById("closeSideBar") ;
         const logoutBtn = document.getElementById("logoutBtn") ;
-        if(menuToggle && closeBtn && logoutBtn) {
+        const addProductBtn = document.getElementById("addProductBtn") ;
+
+        if(menuToggle && closeBtn && logoutBtn && addProductBtn) {
 
             menuToggle.addEventListener("click", () => {
-                openSideBar()
+                openSideBar() ;
+                enableOverlay() ;
             }) ;
 
             closeBtn.addEventListener("click", () => {
-                closeSideBar()
+                closeSideBar();
+                disableOverlay() ;
             }) ;
 
             logoutBtn.addEventListener("click", () => {
@@ -40,6 +48,13 @@ async function loadHeader() {
                 localStorage.removeItem("token") ;
                 window.location.href = "../pages/index.html" ;
             }) ;
+
+            addProductBtn.addEventListener("click" , () => {
+                
+
+            }) ;
+
+
 
 
         }

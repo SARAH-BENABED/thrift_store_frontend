@@ -45,7 +45,7 @@
     border-radius: 8px;
     color: white;
     font-weight: bold;
-    background-color: rgb(179, 71, 102);
+    background-color: rgb(255, 102, 128);
     transition:  transform 0.2s;
     cursor: pointer;
 }
