@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo{
+    height: 50px;
+}
+.menu-toggle{
+    height: 30px;
+    width: 30px;
+    fill: rgba(56, 43, 45, 0.8);
+    background-color: rgba(56, 43, 45, 0.1);
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.menu-toggle:hover{
+    background-color: rgba(56, 43, 45, 0.2);
+}
+.menu-toggle:active{
+    transform: scale(0.94);
+}
+.divider{
+    border: none;
+    height: 1px;
+    background-color:rgba(56, 43, 45,0.09) ;
+    width: 100%; 
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 800;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s , visibility 0s linear 0.5s;
+}
+.side-bar{
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: white;
+    width: 25.5%;
+    height: 100%;
+    padding: 0;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.5s;
+}
+.side-bar.open{
+    transform: translateX(0); 
+}
+.overlay.active{
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s , visibility 0s;
+}
+.sideBarHeader{
+    display: flex;
+    justify-content: end;
+    margin-top: 20px;
+    margin-right: 25px;
+    margin-bottom: 25px;
+}
+.close-side-bar{
+    border: none;
+    height: 35px;
+    width: 35px;
+    border-radius: 8px;
+    background-color: rgba(56, 43, 45, 0.1);
+    transition: transform 0.25s, background-color 0.25s ;
+    cursor: pointer;
+}
+.close-side-bar:hover{
+    background-color:  rgba(56, 43, 45, 0.2); 
+}
+.close-side-bar:active{
+    transform: scale(0.92);
+}
+.btns-container{
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+.add-product-btn{
+    border: solid 1px rgb(179, 71, 102);
+    background-color: white;
+    color: rgb(179, 71, 102);
+    padding: 16px 32px;
+    border-radius: 8px;
+    width: 80%;
+    font-weight: bold;
+    transition: background-color 0.25s , color 0.25s , transform 0.2s;
+    cursor: pointer;
+}
+.add-product-btn:hover{
+    background-color: rgb(179, 71, 102);
+    color: white;
+}
+.all-orders-btn{
+    border: solid 1px  rgb(179, 71, 168);
+    background-color: white;
+    color: rgb(179, 71, 102);
+    padding: 16px 32px;
+    border-radius: 8px;
+    width: 80%; 
+    font-weight: bold;
+    transition: background-color 0.25s , color 0.25s , transform 0.2s;
+    cursor: pointer;
+}
+.log-out-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: white;
+    color: rgb(56, 43, 45);
+    border: solid 1px  rgb(56, 43, 45);
+    padding: 16px 32px;
+    border-radius: 8px;
+    width: 80%; 
+    font-weight: bold;
+    transition: background-color 0.25s , color 0.25s , transform 0.2s;
+    cursor: pointer;
+}
+.log-out-btn:hover{
+    color: white;
+    background-color: rgb(56, 43, 45);
+}
+.all-orders-btn:hover{
+    background-color: rgb(179, 71, 168);
+    color: white;
+}
+.add-product-btn:active, .all-orders-btn:active, .log-out-btn:active{
+    transform: scale(0.94);
+}

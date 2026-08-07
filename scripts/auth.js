@@ -65,7 +65,8 @@ function renderContent() {
                 name : null,
                 email : email,
                 password : password,
-                phoneNum : null
+                phoneNum : null,
+                role : null
             } ;
 
             const response = await fetch("http://localhost:8080/auth/login",{
@@ -95,7 +96,10 @@ function renderContent() {
            const data = await response.json() ;
            localStorage.setItem("token", data.token) ;
            localStorage.setItem("user",JSON.stringify(data.user)) ;
-           console.log(data.token) ;
+           if(data.user.role === "ADMIN") {
+            window.location.href = "../pages/adminProducts.html" ;
+            return ;
+           }
            mode = "user" ;
            renderContent() ;
         }) ;
