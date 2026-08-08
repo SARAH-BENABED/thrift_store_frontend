@@ -35,6 +35,11 @@
     font-weight: bold;
     color: rgb(179, 71, 102);
     font-size: 18px;
+}
+.cart-item-size{
+    font-weight: bold;
+    color:  rgb(179, 71, 168);
+    font-size: 16px;
     margin-bottom: 55px;
 }
 .quantity-btn, .delete-btn  {

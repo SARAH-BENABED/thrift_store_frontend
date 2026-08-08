@@ -45,6 +45,7 @@ async function loadCart() {
 
                         <p class="cart-item-name">${product.name}</p>
                         <p class="cart-item-price">${product.price} $</p>
+                        <p class="cart-item-size">Size : ${product.size}</p>
                         <div class="quantity-controller">
                             <button class="quantity-btn minus" data-id="${item.id}">-</button>
                             <span class="item-quantity">${item.quantity}</span>
