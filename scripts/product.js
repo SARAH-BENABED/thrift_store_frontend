@@ -32,12 +32,17 @@ async function loadProduct() {
 
     const response = await fetch(API_URL) ;
     const products = await response.json() ;
-
     const product = products.find(p => p.id == productId) ;
-    document.getElementById("productImage").src = product.imageURL ;
-    document.getElementById("productName").innerText = product.name ;
-    document.getElementById("productSize").innerText = "Size : " + product.size ;
-    document.getElementById("productPrice").innerHTML = product.price + " $" ;
+    const productPage = document.getElementById("productPage") ;
+    if(product) {
+        document.getElementById("productImage").src = product.imageURL ;
+        document.getElementById("productName").innerText = product.name ;
+        document.getElementById("productSize").innerText = "Size : " + product.size ;
+        document.getElementById("productPrice").innerHTML = product.price + " $" ;
+    }
+    else {
+        productPage.innerHTML = "" ;
+    }
 }
 loadProduct() ;
 window.addEventListener("pageshow", ()=>{
