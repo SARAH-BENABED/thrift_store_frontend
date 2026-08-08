@@ -29,3 +29,20 @@ export function isEmpty(cart) {
     }
     else return false ;
 }
+export async function cleanCart() {
+
+    const response = await fetch("http://localhost:8080/products/get") ;
+    const products = await response.json() ;
+    
+    const cart = getCart();
+
+    const cleanedCart = cart.filter(item =>
+        products.some(product => product.id == item.id)
+    );
+
+    saveCart(cleanedCart);
+
+    updateCartBadge() ;
+
+    
+}

@@ -1,8 +1,8 @@
-import { updateCartBadge, saveCart, addToCart, getCart } from "./cart.js";
+import { updateCartBadge, saveCart, addToCart, getCart, cleanCart } from "./cart.js";
 
 const addToCartBtn = document.querySelector(".add-to-cart-btn") ;
 
-updateCartBadge() ;
+cleanCart() ;
 
 const API_URL = "http://localhost:8080/products/get";
 const params = new URLSearchParams(window.location.search) ;
@@ -41,5 +41,6 @@ async function loadProduct() {
 }
 loadProduct() ;
 window.addEventListener("pageshow", ()=>{
-    updateCartBadge() ;
+    cleanCart() ;
+    loadProduct() ;
 }) ;

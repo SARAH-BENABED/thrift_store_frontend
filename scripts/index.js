@@ -1,6 +1,7 @@
-import { updateCartBadge } from "./cart.js";
+import { updateCartBadge, cleanCart } from "./cart.js";
 window.addEventListener("pageshow", ()=>{
-    updateCartBadge() ;
+    cleanCart() ;
+    loadProducts() ;
 }) ;
 
 const API_URL = "http://localhost:8080/products/get";
