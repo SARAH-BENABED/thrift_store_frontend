@@ -1,13 +1,95 @@
+import { loadProducts } from "./adminProducts.js";
+
+const token = localStorage.getItem("token") ;
+const user = JSON.parse(localStorage.getItem("user")) ;
+
+if(!token || user.role !== "ADMIN") {
+    window.location.href = "../pages/index.html"
+}
+
+
+export function hideAddProductForm() {
+    disableOverlay() ;
+    const form = document.getElementById("addProductForm") ;
+    form.classList.remove("active") ;
+}
+
+function showAddProductForm() {
+    enableOverlay() ;
+
+    const form = document.getElementById("addProductForm") ;
+    form.classList.add("active") ;
+
+    form.innerHTML = `
+        <input class="add-name" id="addName"  placeholder="Product name" required>
+        <input class="add-size" id="addSize"  placeholder="Product size" required>
+        <input class="add-price" id="addPrice"  placeholder="Product price" required>
+        <input class="add-image-URL" id="addImageURL"  placeholder="Product's image URL " required>
+        <div class="button-section">
+            <button type="button" class="close-btn" id="closeBtn">Close</button>
+            <button type="submit" class="save-btn">Save</button>
+        </div>
+    ` ;
+    form.addEventListener("submit", async(event) => {
+        event.preventDefault() ;
+        const name = document.getElementById("addName").value ;
+        const size = document.getElementById("addSize").value ;
+        const price = document.getElementById("addPrice").value ;
+        const imageURL = document.getElementById("addImageURL").value ;
+
+        const product = {
+            name : name,
+            size : size,
+            price : price,
+            imageURL : imageURL
+        }
+
+        const response = await fetch("http://localhost:8080/products/add",{
+            method : "POST",
+            headers : {   
+                "Content-Type": "application/json" ,
+                "Authorization" : "Bearer " + token
+            } ,
+            body : JSON.stringify(product)  
+        }) ;
+        if(response.ok) {
+            form.innerHTML = `
+               <p class="success-msg">Product Added !   Redirecting in few seconds ...</p>
+            `
+            setTimeout(()=>{
+                window.location.href = "../pages/adminProducts.html" ;
+            }, 5000)
+
+        }
+        else{
+            localStorage.removeItem("token") ;
+            localStorage.removeItem("user") ;
+            window.location.href = "../pages/index.html"
+        }
+
+    })  ;
+
+    const closeBtn = document.getElementById("closeBtn") ;
+    closeBtn.addEventListener("click", () => {
+        hideAddProductForm() ;
+    }) ;
+
+    
+}
+
 function closeSideBar() {
     document.getElementById("sideBar").classList.remove("open") ;
 }
-function disableOverlay() {
+
+export function disableOverlay() {
     document.getElementById("overlay").classList.remove("active") ;
 }
+
 function openSideBar() {
     document.getElementById("sideBar").classList.add("open") ;
 }
-function enableOverlay() {
+
+export function enableOverlay() {
     document.getElementById("overlay").classList.add("active") ;
 }
 
@@ -50,7 +132,8 @@ async function loadHeader() {
             }) ;
 
             addProductBtn.addEventListener("click" , () => {
-                
+                closeSideBar() ;
+                showAddProductForm() ;
 
             }) ;
 
@@ -65,3 +148,4 @@ async function loadHeader() {
 }
 
 loadHeader() ;
+

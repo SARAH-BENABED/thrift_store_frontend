@@ -63,6 +63,69 @@
     background-color: rgba(251, 57, 90, 0.9);
     color: white;
 }
-.delete-btn:active, .edit-btn:active{
+.delete-btn:active, .edit-btn:active, .save-btn:active, .close-btn:active{
     transform: scale(0.94);
+}
+.add-product-form{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 45%;
+    height: 65%;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 30px;
+    border-radius: 15px;
+    padding: 30px 50px;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    z-index: 1000;
+    visibility: hidden;
+}
+.add-product-form input {
+    border-radius: 8px;
+    border : 1px solid rgb(179, 71, 102) ;
+    width: 100%;
+    height: 11%;
+    padding-left: 10px;
+
+}
+.add-product-form input:focus{
+    outline: 2px solid rgb(179, 71, 102) ;
+    outline-offset: 2.8px;
+}
+
+.save-btn{
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    background-color: rgb(255, 102, 128);
+    transition:  transform 0.2s;
+    cursor: pointer;
+}
+.close-btn{
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition:  transform 0.2s;
+    cursor: pointer;
+    color: rgb(56, 43, 45);
+    background-color: rgba(56, 43, 45, 0.3);
+}
+.button-section{
+    display: flex;
+    margin-top: 10px;
+    gap: 20px;
+}
+.success-msg{
+    color: rgba(56, 43, 45, 0.8);
+    font-weight: bold;
+    width: 100%;
+}
+.add-product-form.active {
+    visibility: visible;
 }

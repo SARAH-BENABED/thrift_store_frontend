@@ -6,6 +6,8 @@ const cartItemsContainer = document.getElementById("cartItems") ;
 const totalPriceElement = document.getElementById("totalPrice") ;
 const API_URL = "http://localhost:8080/products/get";
 
+
+
 async function loadCart() {
 
     const cart = getCart() ;
@@ -18,7 +20,7 @@ async function loadCart() {
    else{
        checkoutContainer.classList.remove("hidden") ;
        emptyCartElement.classList.add("hidden") ;
-   }
+    }
     
     const response = await fetch(API_URL) ;
     const products = await response.json() ;
@@ -30,36 +32,39 @@ async function loadCart() {
 
     cart.forEach(item => {
         const product = products.find(p => p.id == item.id) ;
-        const itemTotal = product.price * item.quantity ;
-        total += itemTotal ;
+        if(product) {
+            const itemTotal = product.price * item.quantity ;
+            total += itemTotal ;
 
-        cartItemsContainer.innerHTML += `
-            <div class="cart-item">
+            cartItemsContainer.innerHTML += `
+                <div class="cart-item">
 
-                <div class="cart-item-image-container">
-                    <img  src="${product.imageURL}" class="cart-item-image">
-                </div>
+                    <div class="cart-item-image-container">
+                        <img  src="${product.imageURL}" class="cart-item-image">
+                    </div>
 
-                <div class="item-info">
+                    <div class="item-info">
 
-                    <p class="cart-item-name">${product.name}</p>
-                    <p class="cart-item-price">${product.price} $</p>
-                    <div class="quantity-controller">
-                        <button class="quantity-btn minus" data-id="${item.id}">-</button>
-                        <span class="item-quantity">${item.quantity}</span>
-                        <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                        <p class="cart-item-name">${product.name}</p>
+                        <p class="cart-item-price">${product.price} $</p>
+                        <div class="quantity-controller">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span class="item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
 
-                        <button class="delete-btn" data-id="${item.id}">
-                            <img src="../icons/trash.svg" class="trash-icon">
-                        </button>
+                            <button class="delete-btn" data-id="${item.id}">
+                                <img src="../icons/trash.svg" class="trash-icon">
+                            </button>
+                        </div>
+
                     </div>
 
                 </div>
-
-            </div>
-            
-            
-        `
+                
+                
+            `
+        }
+        
         
     });
     totalPriceElement.innerHTML += `

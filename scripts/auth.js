@@ -15,7 +15,7 @@ async function sendCode(email) {
 }
 
 let mode = "Login" ;
-if(localStorage.getItem("token") !== null ) {
+if(localStorage.getItem("token") !== null && JSON.parse(localStorage.getItem("user")).role !== "ADMIN") {
     mode = "user" ;
 }
 
@@ -97,8 +97,8 @@ function renderContent() {
            localStorage.setItem("token", data.token) ;
            localStorage.setItem("user",JSON.stringify(data.user)) ;
            if(data.user.role === "ADMIN") {
-            window.location.href = "../pages/adminProducts.html" ;
-            return ;
+                window.location.href = "../pages/adminProducts.html" ;
+                return ;
            }
            mode = "user" ;
            renderContent() ;
