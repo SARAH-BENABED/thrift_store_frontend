@@ -17,7 +17,7 @@ async function loadProducts() {
 
     products.forEach(product => {
          productsGrid.innerHTML += `
-             <a href="../pages/product.html?id=${product.id}&imageURL=${product.imageURL}" class="product-link">
+             <a href="../pages/product.html?id=${product.id}&imageURL=${product.imageURL}&price=${product.price}&size=${product.size}" class="product-link">
                 <div class="product-card">
 
                     <div class="product-image-container">

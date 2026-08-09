@@ -83,7 +83,7 @@ async function showEditProductForm(id) {
     document.getElementById("editPrice").value = product.price ;
     document.getElementById("editImageURL").value = product.imageURL ;
 
-    form.addEventListener("submit", async(event) => {
+    form.onsubmit = async(event) => {
 
         event.preventDefault() ;
 
@@ -123,12 +123,12 @@ async function showEditProductForm(id) {
             window.location.href = "../pages/index.html"
         }
     
-    })  ;
+    }  ;
 
     const closeBtn = document.getElementById("closeBtn") ;
-    closeBtn.addEventListener("click", () => {
+    closeBtn.onclick = () => {
         hideAddProductForm() ;
-    }) ;
+    } ;
 
 
 }

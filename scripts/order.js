@@ -43,6 +43,7 @@ closeModel.addEventListener("click", () => {
     model.classList.add("hidden") ;
 }) ;
 
+
 form.addEventListener("submit", async(e) => {
 
     e.preventDefault() ;
@@ -62,9 +63,11 @@ form.addEventListener("submit", async(e) => {
         const orderItem = {
             productId: item.id,
             productImageURL: item.imageURL,
-            quantity:item.quantity  
+            quantity:item.quantity,
+            productPrice: item.price,
+            productSize: item.size 
         } ;
-        order.orderItems.push(orderItem)
+        order.orderItems.push(orderItem) ;
         
     });
 
@@ -86,6 +89,7 @@ form.addEventListener("submit", async(e) => {
             }) ;
             if(!response.ok) {
                 const msg = await response.text() ;
+                localStorage.removeItem("cart") ;
                 form.innerHTML =   ` 
                     <p class="error-msg">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
@@ -124,6 +128,7 @@ form.addEventListener("submit", async(e) => {
         if(!response.ok) {
             localStorage.removeItem("token") ;
             localStorage.removeItem("user") ;
+            localStorage.removeItem("cart") ;
             const msg = await response.text() ;
             form.innerText = msg ;
             setTimeout(()=>{

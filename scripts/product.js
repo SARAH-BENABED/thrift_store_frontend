@@ -8,6 +8,9 @@ const API_URL = "http://localhost:8080/products/get";
 const params = new URLSearchParams(window.location.search) ;
 const productId = params.get("id") ;
 const productImageURL = params.get("imageURL") ;
+const productPrice = params.get("price") ;
+const productSize = params.get("size") ;
+
 
 addToCartBtn.addEventListener("click", ()=>{
     let cart = getCart();
@@ -18,7 +21,9 @@ addToCartBtn.addEventListener("click", ()=>{
         cart.push({
             id: productId,
             quantity: 1,
-            imageURL: productImageURL
+            imageURL: productImageURL,
+            price : productPrice,
+            size : productSize
         });
 
         saveCart(cart);
