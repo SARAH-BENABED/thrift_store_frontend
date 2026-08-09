@@ -112,6 +112,7 @@ async function loadHeader() {
         const closeBtn = document.getElementById("closeSideBar") ;
         const logoutBtn = document.getElementById("logoutBtn") ;
         const addProductBtn = document.getElementById("addProductBtn") ;
+        const allOrdersBtn = document.getElementById("allOrdersBtn")
 
         if(menuToggle && closeBtn && logoutBtn && addProductBtn) {
 
@@ -135,6 +136,12 @@ async function loadHeader() {
                 closeSideBar() ;
                 showAddProductForm() ;
 
+            }) ;
+
+            allOrdersBtn.addEventListener("click", () => {
+                closeSideBar() ;
+                disableOverlay() ;
+                window.location.href = "../pages/adminAllOrders.html" ;
             }) ;
 
 

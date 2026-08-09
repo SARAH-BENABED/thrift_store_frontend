@@ -71,12 +71,12 @@ body {
     object-fit: cover;
     width: 100%;
 }
-.price{
+.price, .date{
     color: rgb(255, 102, 128) ;
     margin-left: 20px;
     font-size: 18px;
 }
-.total, .order-id, .empty-text {
+.total, .order-id, .empty-text, .placed-at {
     color: rgba(56, 43, 45, 0.9);
     font-size: 18px;
 }
@@ -85,6 +85,10 @@ body {
 }
 .order-item-price {
     color:rgb(179, 71, 102);
+}
+.order-item-size{
+    color:rgb(179, 71, 168) ;
+    font-size: 15px;
 }
 .empty{
     display: flex;

@@ -1,0 +1,124 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px ;
+}
+.logo{
+    height: 50px;
+}
+.divider{
+    border: none;
+    height: 1px;
+    background-color:rgba(56, 43, 45,0.09) ;
+    width: 100%; 
+}
+.left-header-side{
+    color: rgb(56, 43, 45) ;
+    font-size: 20px ;
+}
+.empty{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.empty-orders-page-img{
+    margin: 60px 30px ;
+    height: 300px;
+    width: 380px;
+}
+.orders-container{
+    display: flex;
+    flex-direction: column;
+    margin: 30px 30px ;
+    gap: 40px;
+
+}
+.total, .order-id, .empty-text, .placed-at {
+    color: rgba(56, 43, 45, 0.9);
+    font-size: 18px;
+}
+.order-container{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0px 4px 16px  rgba(0, 0, 0, 0.25) ;
+    border-radius: 24px;
+}
+.order-header{
+    display: flex;
+    flex-direction: column;
+    margin: 30px 30px ;
+    gap: 20px;
+   
+}
+.price, .date{
+    color: rgb(255, 102, 128) ;
+    margin-left: 20px;
+    font-size: 18px;
+}
+.order-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin: 30px 30px ;
+    row-gap : 40px ;
+}
+.order-item-card{
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 4px 16px 4px rgba(0, 0, 0, 0.25) ;
+    border-radius: 24px;
+    overflow: hidden; 
+    width: 180px ;
+  
+}
+.order-item-img{
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+.order-item-info{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    margin-left: 10px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+ 
+}
+.order-item-quantity, .order-item-product-id{
+    color: rgba(56, 43, 45, 0.8);
+}
+.order-item-price {
+    color:rgb(179, 71, 102);
+}
+.order-item-size{
+    color:rgb(179, 71, 168) ;
+    font-size: 15px;
+}
+.order-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.all-info{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.customer-info{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.left-part{
+    color: rgba(56, 43, 45, 0.9);
+}
+.right-part{
+    color:rgb(179, 71, 102); 
+}

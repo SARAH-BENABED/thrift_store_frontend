@@ -41,12 +41,19 @@ function loadOrders() {
 
         const orderHeader = document.createElement("div") ;
         orderHeader.classList.add("order-header") ;
+
+        const date = new Date(order.placedAt).toLocaleString() ;
+        
         orderHeader.innerHTML = `
 
                 <div class="order-id">Order #${order.id}</div>
                 <div class="order-total-price">
                     <span class="total">Total</span>   
                     <span class="price">${order.totalPrice} $</span>
+                </div>
+                <div class="order-placed-at">
+                    <span class="placed-at">Placed at : </span>
+                    <span class="date">${date}</span>
                 </div>
 
         ` ;
@@ -61,9 +68,9 @@ function loadOrders() {
                     <img src="${orderItem.productImageURL}" class="order-item-img">
 
                     <div class="order-item-info">
-
-                        <div class="order-item-price"> ${orderItem.productPrice} $</div>
                         <div class="order-item-quantity">x${orderItem.quantity}</div>
+                        <div class="order-item-price"> ${orderItem.productPrice} $</div>
+                        <div class="order-item-size">Size : ${orderItem.productSize}</div>
 
                     </div>
 
