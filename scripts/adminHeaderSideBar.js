@@ -30,7 +30,7 @@ function showAddProductForm() {
             <button type="submit" class="save-btn">Save</button>
         </div>
     ` ;
-    form.addEventListener("submit", async(event) => {
+    form.onsubmit = async(event) => {
         event.preventDefault() ;
         const name = document.getElementById("addName").value ;
         const size = document.getElementById("addSize").value ;
@@ -67,12 +67,12 @@ function showAddProductForm() {
             window.location.href = "../pages/index.html"
         }
 
-    })  ;
+    } ;
 
     const closeBtn = document.getElementById("closeBtn") ;
-    closeBtn.addEventListener("click", () => {
+    closeBtn.onclick = () => {
         hideAddProductForm() ;
-    }) ;
+    } ;
 
     
 }
