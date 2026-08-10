@@ -43,7 +43,7 @@ function loadOrders() {
         orderHeader.classList.add("order-header") ;
 
         const date = new Date(order.placedAt).toLocaleString() ;
-        
+
         orderHeader.innerHTML = `
 
                 <div class="order-id">Order #${order.id}</div>
@@ -51,10 +51,18 @@ function loadOrders() {
                     <span class="total">Total</span>   
                     <span class="price">${order.totalPrice} $</span>
                 </div>
-                <div class="order-placed-at">
-                    <span class="placed-at">Placed at : </span>
-                    <span class="date">${date}</span>
+
+                <div class="bottom-part">
+                    <div class="order-placed-at">
+                        <span class="placed-at">Placed at : </span>
+                        <span class="date">${date}</span>
+                    </div>
+
+                    <div class="status">
+                        ${order.orderStatus}
+                    </div>
                 </div>
+                
 
         ` ;
         const divider = document.createElement("hr") ;

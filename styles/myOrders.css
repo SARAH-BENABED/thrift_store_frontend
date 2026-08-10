@@ -101,3 +101,16 @@ body {
     height: 300px;
     width: 380px;
 }
+.bottom-part{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.status{
+   color:  rgb(179, 71, 102);
+   font-weight: bold;
+   font-size: 16px; 
+   background-color: rgba(179, 71, 102, 0.2);
+   border-radius: 28px;
+   padding: 16px 32px;
+}
