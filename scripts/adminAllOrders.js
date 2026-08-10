@@ -54,9 +54,17 @@ function loadOrders() {
                         <span class="price">${order.totalPrice} $</span>
                     </div>
 
-                    <div class="order-placed-at">
-                        <span class="placed-at">Placed at : </span>
-                        <span class="date">${date}</span>
+                    <div class="bottom-section">
+
+                        <div class="order-placed-at">
+                            <span class="placed-at">Placed at : </span>
+                            <span class="date">${date}</span>
+                        </div>
+
+                        <div class="order-status">
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -82,6 +90,48 @@ function loadOrders() {
             </div>
 
         ` ;
+        
+        const statusSelect = document.createElement("select") ;
+        statusSelect.classList.add("status-select") ;
+        
+        ["PENDING", "CONFIRMED" , "DELIVERED" , "CANCELLED"].forEach((status) => {
+            const option = document.createElement("option") ;
+            option.value = status ;
+            option.textContent = status ;
+
+            if(order.orderStatus === status) {
+                option.selected = true ;
+            }
+
+            if(order.orderStatus === "DELIVERED" || order.orderStatus === "CANCELLED") {
+                statusSelect.disabled = true ;
+            }
+
+            statusSelect.appendChild(option) ;
+
+        }) ;
+
+        statusSelect.addEventListener("change", async() => {
+            const newStatus = statusSelect.value ;
+
+            const response = await fetch(`http://localhost:8080/orders/${order.id}/orderStatus`,{
+                method : "PATCH",
+                headers : {
+                    "Content-Type": "application/json",
+                    "Authorization" : "Bearer " + token
+                } ,
+                body : JSON.stringify({orderStatus : newStatus})
+            }) ;
+
+            if(!response.ok) {
+                window.location.href = "../pages/index.html" ;
+            }
+        }) ;
+
+        const orderStatus = orderHeader.querySelector(".order-status") ;
+        orderStatus.appendChild(statusSelect) ;
+
+
         const divider = document.createElement("hr") ;
         divider.classList.add("divider") ;
         const orderItemsGrid = document.createElement("div") ;
