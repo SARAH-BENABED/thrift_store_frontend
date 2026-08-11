@@ -138,7 +138,6 @@ body {
     border-radius: 12px;
     border: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 15px;
     cursor: pointer;
@@ -146,7 +145,8 @@ body {
     width: 100%;
 }
 .arrow {
-    transform: translateY(-5px);
+    transition: transform 0.4s ;
+    height: 14px;
 }
 .status-options{
     position: absolute;
@@ -171,8 +171,14 @@ body {
     padding: 10px 12px;
     cursor: pointer;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 .option:hover{
     background-color: #f3f3f3;
+}
+.arrow.open {
+    transform: rotate(90deg);
 }
 
