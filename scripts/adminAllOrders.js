@@ -88,54 +88,76 @@ function loadOrders() {
                     
                 </div>
             </div>
-
+    
         ` ;
+        const orderStatus = orderHeader.querySelector(".order-status") ;
         
-        const statusSelect = document.createElement("select") ;
-        statusSelect.classList.add("status-select") ;
+        const statusDropdown = document.createElement("div") ;
+        statusDropdown.classList.add("status-dropdown") ;
+
+        const statusBtn = document.createElement("button") ;
+        statusBtn.classList.add("status-btn") ;
+
+        statusBtn.innerHTML =  ` 
+            <span class="status-text">${order.orderStatus}</span>
+            <span class="arrow">⌄</span>
+        ` ;
+
+        if(order.orderStatus === "DELIVERED" || order.orderStatus === "CANCELLED") {
+            statusBtn.disabled = true ;
+        }
+
+        const statusOptions = document.createElement("div") ;
+        statusOptions.classList.add("status-options") ;
         
         ["PENDING", "CONFIRMED" , "DELIVERED" , "CANCELLED"].forEach((status) => {
-            const option = document.createElement("option") ;
-            option.value = status ;
+            const option = document.createElement("div") ;
+            option.classList.add("option") ;
             option.textContent = status ;
 
-            if(order.orderStatus === status) {
-                option.selected = true ;
-            }
+            option.addEventListener("click" , async () => {
+                const newStatus = status ;
+                 
+                const response = await fetch(`http://localhost:8080/orders/${order.id}/orderStatus`,{
+                    method : "PATCH",
+                    headers : {
+                        "Content-Type": "application/json",
+                        "Authorization" : "Bearer " + token
+                    } ,
+                    body : JSON.stringify({orderStatus : newStatus})
+                }) ;
 
-            if(order.orderStatus === "DELIVERED" || order.orderStatus === "CANCELLED") {
-                statusSelect.disabled = true ;
-            }
+                if(!response.ok) {
+                    window.location.href = "../pages/index.html" ;
+                    return ;
+                }
 
-            statusSelect.appendChild(option) ;
+                statusBtn.querySelector(".status-text").textContent = newStatus ;
+                statusOptions.classList.remove("show") ;
 
-        }) ;
 
-        statusSelect.addEventListener("change", async() => {
-            const newStatus = statusSelect.value ;
-
-            const response = await fetch(`http://localhost:8080/orders/${order.id}/orderStatus`,{
-                method : "PATCH",
-                headers : {
-                    "Content-Type": "application/json",
-                    "Authorization" : "Bearer " + token
-                } ,
-                body : JSON.stringify({orderStatus : newStatus})
             }) ;
 
-            if(!response.ok) {
-                window.location.href = "../pages/index.html" ;
-            }
+            statusOptions.appendChild(option) ;
+
         }) ;
 
-        const orderStatus = orderHeader.querySelector(".order-status") ;
-        orderStatus.appendChild(statusSelect) ;
+        statusBtn.addEventListener("click", () => {
+            statusOptions.classList.toggle("show") ;
+        }) ;
+
+        statusDropdown.appendChild(statusBtn) ;
+        statusDropdown.appendChild(statusOptions) ;
+
+        orderStatus.appendChild(statusDropdown) ;
 
 
         const divider = document.createElement("hr") ;
         divider.classList.add("divider") ;
+
         const orderItemsGrid = document.createElement("div") ;
         orderItemsGrid.classList.add("order-items-grid") ;
+
         order.orderItems.forEach(orderItem => {
             orderItemsGrid.innerHTML += `
                 <div class="order-item-card">

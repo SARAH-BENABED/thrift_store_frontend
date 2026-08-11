@@ -126,20 +126,53 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    z-index: 2;
 }
-.status-select {
+.status-dropdown {
+    position : relative ;
+    width: 100%;
+    
+}
+.status-btn {
     padding: 8px 16px;
-    border-radius: 8px ;
-    border:none ;
-    background-color: #fff;
-    border: 1px solid rgba(255, 102, 128, 0.8);
-    color: rgba(255, 102, 128,0.9);
-    outline: none;
-    font-size: 14px;
+    border-radius: 12px;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     cursor: pointer;
-    transition: all 0.2s ;
+    font-size: 15px;
+    width: 100%;
+}
+.arrow {
+    transform: translateY(-5px);
+}
+.status-options{
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    display: none;
+    z-index: 4;
+    background-color: white;
+}
+.status-options.show {
+    display: flex ;
+    flex-direction: column;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    width: 100%;
+    padding: 10px 7px;
+    box-sizing: border-box;
+    gap: 5px;
+}
+.option {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+.option:hover{
+    background-color: #f3f3f3;
+}
 
-}
-.status-select:hover{
-    box-shadow: 0px 4px 10px  rgba(0, 0, 0, 0.2) ;
-}
