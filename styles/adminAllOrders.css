@@ -130,7 +130,7 @@ body {
 }
 .status-dropdown {
     position : relative ;
-    width: 100%;
+    width: 170px;
     
 }
 .status-btn {
@@ -141,6 +141,7 @@ body {
     border: 1px solid rgba(255, 102, 128, 0.6) ;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 15px;
     cursor: pointer;
     font-size: 15px;
@@ -186,4 +187,5 @@ body {
 .arrow.open {
     transform: rotate(90deg);
 }
+
 
