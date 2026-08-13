@@ -4,7 +4,7 @@ const addToCartBtn = document.querySelector(".add-to-cart-btn") ;
 
 cleanCart() ;
 
-const API_URL = "http://localhost:8080/products/get";
+const API_URL = "https://thrift-store-springboot-2.onrender.com/products/get";
 const params = new URLSearchParams(window.location.search) ;
 const productId = params.get("id") ;
 const productImageURL = params.get("imageURL") ;

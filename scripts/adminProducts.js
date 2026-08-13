@@ -4,7 +4,7 @@ const token = localStorage.getItem("token") ;
 
 export async function loadProducts() {
 
-    const response = await fetch("http://localhost:8080/products/get") ;
+    const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/get") ;
     const products = await response.json() ;
    
     const productsGrid = document.getElementById("productsGrid") ;
@@ -51,6 +51,7 @@ function attachEvents() {
     document.querySelectorAll(".delete-btn").forEach((btn) => {
         btn.addEventListener("click", async() => {
             const id = btn.dataset.id ;
+            btn.disabled = true ;
             await deleteProduct(id) ;
             loadProducts() ;
         })
@@ -58,7 +59,7 @@ function attachEvents() {
 }
 async function showEditProductForm(id) {
 
-    const response = await fetch("http://localhost:8080/products/get") ;
+    const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/get") ;
     const products = await response.json() ;
 
     enableOverlay() ;
@@ -86,6 +87,8 @@ async function showEditProductForm(id) {
     form.onsubmit = async(event) => {
 
         event.preventDefault() ;
+        const saveBtn = form.querySelector(".save-btn") ;
+        saveBtn.disabled = true ;
 
         const name = document.getElementById("editName").value ;
         const size = document.getElementById("editSize").value ;
@@ -99,7 +102,7 @@ async function showEditProductForm(id) {
             imageURL : imageURL
         }
 
-        const response = await fetch("http://localhost:8080/products/update/" + product.id,{
+        const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/update/" + product.id,{
             method : "PUT",
             headers : {   
                 "Content-Type": "application/json" ,
@@ -135,12 +138,12 @@ async function showEditProductForm(id) {
 
 async function deleteProduct(id) {
 
-    const responseProducts = await fetch("http://localhost:8080/products/get") ;
+    const responseProducts = await fetch("https://thrift-store-springboot-2.onrender.com/products/get") ;
     const products = await responseProducts.json() ;
 
     const product = products.find(product => product.id == id) ;
 
-    const response = await fetch("http://localhost:8080/products/delete/" + product.id,{
+    const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/delete/" + product.id,{
         method : "DELETE",
         headers : {   
             "Content-Type": "application/json" ,

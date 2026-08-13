@@ -31,7 +31,7 @@ export function isEmpty(cart) {
 }
 export async function cleanCart() {
 
-    const response = await fetch("http://localhost:8080/products/get") ;
+    const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/get") ;
     const products = await response.json() ;
     
     const cart = getCart();

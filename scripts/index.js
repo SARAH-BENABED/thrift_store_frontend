@@ -4,7 +4,7 @@ window.addEventListener("pageshow", ()=>{
     loadProducts() ;
 }) ;
 
-const API_URL = "http://localhost:8080/products/get";
+const API_URL = "https://thrift-store-springboot-2.onrender.com/products/get";
 
 async function loadProducts() {
 

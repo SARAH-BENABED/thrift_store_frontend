@@ -6,7 +6,7 @@ const panelContent = document.getElementById("panelContent") ;
 
 async function sendCode(email) {
 
-    const response = await fetch(`http://localhost:8080/verify/send?email=${encodeURIComponent(email)}`,
+    const response = await fetch(`https://thrift-store-springboot-2.onrender.com/verify/send?email=${encodeURIComponent(email)}`,
     {
         method : "Post"
     }
@@ -69,7 +69,7 @@ function renderContent() {
                 role : null
             } ;
 
-            const response = await fetch("http://localhost:8080/auth/login",{
+            const response = await fetch("https://thrift-store-springboot-2.onrender.com/auth/login",{
                 method : "POST",
                 headers : {
                     "Content-Type": "application/json"
@@ -156,7 +156,7 @@ function renderContent() {
                 const verificationCode = document.getElementById("codeInput").value ;
                 user.verificationCode = verificationCode ;
 
-                const response = await fetch("http://localhost:8080/auth/register",{
+                const response = await fetch("https://thrift-store-springboot-2.onrender.com/auth/register",{
                     method : "POST",
                     headers : {
                         "Content-Type": "application/json"

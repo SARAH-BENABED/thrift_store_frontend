@@ -5,7 +5,7 @@ if(!token || user.role !== "ADMIN") {
     window.location.href = "../pages/index.html"
 }
 
-const response = await fetch("http://localhost:8080/orders/all",{
+const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/all",{
         method : "GET",
         headers : {    
             "Authorization" : "Bearer " + token
@@ -152,7 +152,7 @@ function loadOrders() {
             option.addEventListener("click" , async () => {
                 const newStatus = status ;
                  
-                const response = await fetch(`http://localhost:8080/orders/${order.id}/orderStatus`,{
+                const response = await fetch(`https://thrift-store-springboot-2.onrender.com/orders/${order.id}/orderStatus`,{
                     method : "PATCH",
                     headers : {
                         "Content-Type": "application/json",

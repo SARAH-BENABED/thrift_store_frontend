@@ -4,7 +4,7 @@ if(!token) {
     window.location.href = "../pages/index.html" ;
 }
 
-const response = await fetch("http://localhost:8080/orders/my-orders",{
+const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/my-orders",{
         method : "GET",
         headers : {    
             "Authorization" : "Bearer " + token

@@ -4,7 +4,7 @@ const emptyCartElement = document.getElementById("emptyCart")
 const checkoutContainer = document.querySelector(".checkout-container")
 const cartItemsContainer = document.getElementById("cartItems") ;
 const totalPriceElement = document.getElementById("totalPrice") ;
-const API_URL = "http://localhost:8080/products/get";
+const API_URL = "https://thrift-store-springboot-2.onrender.com/products/get";
 
 
 async function loadCart() {

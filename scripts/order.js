@@ -12,7 +12,7 @@ if(token) {
 
 async function sendCode(email) {
 
-    const response = await fetch(`http://localhost:8080/verify/send?email=${encodeURIComponent(email)}`,
+    const response = await fetch(`https://thrift-store-springboot-2.onrender.com/verify/send?email=${encodeURIComponent(email)}`,
     {
         method : "Post"
     }
@@ -48,6 +48,9 @@ form.addEventListener("submit", async(e) => {
 
     e.preventDefault() ;
 
+    const submitBtn = form.querySelector(".confirm-btn") ;
+    submitBtn.disabled = true ;
+
     const cart = JSON.parse(localStorage.getItem("cart")) ;
 
     const order = {
@@ -80,9 +83,12 @@ form.addEventListener("submit", async(e) => {
         `
         const verifyBtn = document.getElementById("verifyBtn") ;
         verifyBtn.onclick = async () => {
+
+            verifyBtn.disabled = true ;
+
             const verificationCode = document.getElementById("codeInput").value ;
             order.verificationCode = verificationCode ;
-            const response = await fetch("http://localhost:8080/orders/send",{
+            const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/send",{
                 method: "POST",
                 headers : headers,
                 body: JSON.stringify(order) 
@@ -119,7 +125,7 @@ form.addEventListener("submit", async(e) => {
         return ;
     }
     else {
-        const response = await fetch("http://localhost:8080/orders/send",{
+        const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/send",{
             method: "POST",
             headers : headers,
             body: JSON.stringify(order) 

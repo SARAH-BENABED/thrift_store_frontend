@@ -32,6 +32,10 @@ function showAddProductForm() {
     ` ;
     form.onsubmit = async(event) => {
         event.preventDefault() ;
+
+        const saveBtn = form.querySelector(".save-btn") ;
+        saveBtn.disabled = true ;
+
         const name = document.getElementById("addName").value ;
         const size = document.getElementById("addSize").value ;
         const price = document.getElementById("addPrice").value ;
@@ -44,7 +48,7 @@ function showAddProductForm() {
             imageURL : imageURL
         }
 
-        const response = await fetch("http://localhost:8080/products/add",{
+        const response = await fetch("https://thrift-store-springboot-2.onrender.com/products/add",{
             method : "POST",
             headers : {   
                 "Content-Type": "application/json" ,
