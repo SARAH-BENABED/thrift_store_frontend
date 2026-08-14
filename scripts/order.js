@@ -106,7 +106,7 @@ form.addEventListener("submit", async(e) => {
                     </p>
                 `;
                 setTimeout(()=>{
-                    window.location.href = "pages/index.html" ;
+                    window.location.href = "index.html" ;
                 }, 5000) ;
                 return ;
             }
