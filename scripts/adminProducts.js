@@ -116,14 +116,14 @@ async function showEditProductForm(id) {
                 <p class="success-msg">Product Updated !   Redirecting in few seconds ...</p>
             `
             setTimeout(()=>{
-                window.location.href = "../pages/adminProducts.html" ;
+                window.location.href = "adminProducts.html" ;
             }, 5000)
 
         }
         else{
             localStorage.removeItem("token") ;
             localStorage.removeItem("user") ;
-            window.location.href = "../pages/index.html"
+            window.location.href = "index.html"
         }
     
     }  ;
@@ -154,7 +154,7 @@ async function deleteProduct(id) {
     if(!response.ok) {
         localStorage.removeItem("token") ;
         localStorage.removeItem("user") ;
-        window.location.href = "../pages/index.html"
+        window.location.href = "index.html"
     }
 
 }

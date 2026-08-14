@@ -106,7 +106,7 @@ form.addEventListener("submit", async(e) => {
                     </p>
                 `;
                 setTimeout(()=>{
-                    window.location.href = "../pages/index.html" ;
+                    window.location.href = "pages/index.html" ;
                 }, 5000) ;
                 return ;
             }
@@ -119,7 +119,7 @@ form.addEventListener("submit", async(e) => {
             const closeBtn = document.getElementById("closeBtn") ;
 
             closeBtn.addEventListener("click", () => {
-                window.location.href = "../pages/index.html" ;
+                window.location.href = "index.html" ;
             }) ;
         }
         return ;
@@ -146,7 +146,7 @@ form.addEventListener("submit", async(e) => {
                 </p>
             `;
             setTimeout(()=>{
-                window.location.href = "../pages/index.html" ;
+                window.location.href = "pages/index.html" ;
             }, 5000) ;
             return ;
         }
@@ -159,7 +159,7 @@ form.addEventListener("submit", async(e) => {
         const closeBtn = document.getElementById("closeBtn") ;
 
         closeBtn.addEventListener("click", () => {
-            window.location.href = "../pages/index.html" ;
+            window.location.href = "index.html" ;
         }) ;
     }
 

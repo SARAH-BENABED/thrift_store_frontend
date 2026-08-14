@@ -2,7 +2,7 @@ const token = localStorage.getItem("token") ;
 const user = JSON.parse(localStorage.getItem("user")) ;
 
 if(!token || user.role !== "ADMIN") {
-    window.location.href = "../pages/index.html"
+    window.location.href = "index.html"
 }
 
 const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/all",{
@@ -16,7 +16,7 @@ const response = await fetch("https://thrift-store-springboot-2.onrender.com/ord
 if(!response.ok) {
     localStorage.removeItem("token") ;
     localStorage.removeItem("user") ;
-    window.location.href = "../pages/index.html" ;
+    window.location.href = "index.html" ;
 }
 
 const orders = await response.json() ;
@@ -162,7 +162,7 @@ function loadOrders() {
                 }) ;
 
                 if(!response.ok) {
-                    window.location.href = "../pages/index.html" ;
+                    window.location.href = "index.html" ;
                     return ;
                 }
 

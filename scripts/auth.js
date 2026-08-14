@@ -89,7 +89,7 @@ function renderContent() {
                     </p>
                 `;
                 setTimeout(()=>{
-                        window.location.href = "../pages/index.html" ;
+                        window.location.href = "index.html" ;
                 }, 5000) ;
                 return ;
            }
@@ -97,7 +97,7 @@ function renderContent() {
            localStorage.setItem("token", data.token) ;
            localStorage.setItem("user",JSON.stringify(data.user)) ;
            if(data.user.role === "ADMIN") {
-                window.location.href = "../pages/adminProducts.html" ;
+                window.location.href = "adminProducts.html" ;
                 return ;
            }
            mode = "user" ;
@@ -176,7 +176,7 @@ function renderContent() {
                         </p>
                     `;
                     setTimeout(()=>{
-                        window.location.href = "../pages/index.html" ;
+                        window.location.href = "index.html" ;
                     }, 5000) ;
                     return ;
                 }
@@ -226,7 +226,7 @@ function renderContent() {
         const myOrdersBtn = document.getElementById("myOrdersBtn") ;
         myOrdersBtn.onclick = () => {
 
-            window.location.href = "../pages/myOrders.html" ;
+            window.location.href = "myOrders.html" ;
          
         }
     }

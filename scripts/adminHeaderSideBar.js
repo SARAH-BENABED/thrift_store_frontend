@@ -4,7 +4,7 @@ const token = localStorage.getItem("token") ;
 const user = JSON.parse(localStorage.getItem("user")) ;
 
 if(!token || user.role !== "ADMIN") {
-    window.location.href = "../pages/index.html"
+    window.location.href = "index.html"
 }
 
 
@@ -61,14 +61,14 @@ function showAddProductForm() {
                <p class="success-msg">Product Added !   Redirecting in few seconds ...</p>
             `
             setTimeout(()=>{
-                window.location.href = "../pages/adminProducts.html" ;
+                window.location.href = "adminProducts.html" ;
             }, 5000)
 
         }
         else{
             localStorage.removeItem("token") ;
             localStorage.removeItem("user") ;
-            window.location.href = "../pages/index.html"
+            window.location.href = "index.html"
         }
 
     } ;
@@ -100,8 +100,8 @@ export function enableOverlay() {
 async function loadHeader() {
 
     try {
-        const responseHeader = await fetch("../pages/adminHeader.html") ;
-        const responseSideBar = await fetch("../pages/adminSideBar.html") ;
+        const responseHeader = await fetch("adminHeader.html") ;
+        const responseSideBar = await fetch("adminSideBar.html") ;
         if(!responseHeader.ok || !responseSideBar.ok) {
             throw new Error("Failed to load header")
         }
@@ -133,7 +133,7 @@ async function loadHeader() {
             logoutBtn.addEventListener("click", () => {
                 localStorage.removeItem("user") ;
                 localStorage.removeItem("token") ;
-                window.location.href = "../pages/index.html" ;
+                window.location.href = "index.html" ;
             }) ;
 
             addProductBtn.addEventListener("click" , () => {
@@ -145,7 +145,7 @@ async function loadHeader() {
             allOrdersBtn.addEventListener("click", () => {
                 closeSideBar() ;
                 disableOverlay() ;
-                window.location.href = "../pages/adminAllOrders.html" ;
+                window.location.href = "adminAllOrders.html" ;
             }) ;
 
 

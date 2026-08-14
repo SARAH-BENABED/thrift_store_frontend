@@ -1,7 +1,7 @@
 const token = localStorage.getItem("token") ;
 
 if(!token) {
-    window.location.href = "../pages/index.html" ;
+    window.location.href = "index.html" ;
 }
 
 const response = await fetch("https://thrift-store-springboot-2.onrender.com/orders/my-orders",{
@@ -15,7 +15,7 @@ const response = await fetch("https://thrift-store-springboot-2.onrender.com/ord
 if(!response.ok) {
     localStorage.removeItem("token") ;
     localStorage.removeItem("user") ;
-    window.location.href = "../pages/index.html" ;
+    window.location.href = "index.html" ;
 }
 
 const orders = await response.json() ;
